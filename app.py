@@ -19,6 +19,7 @@ from openai import OpenAI, OpenAIError
 from pypdf import PdfReader
 from pypdf.errors import PdfReadError
 from pymysql.cursors import DictCursor
+from streamlit.errors import StreamlitSecretNotFoundError
 
 
 ROOT = Path(__file__).resolve().parent
@@ -147,25 +148,35 @@ class MySQLConnection:
         self.connection.close()
 
 
+def get_setting(name, default=""):
+    value = os.getenv(name)
+    if value is not None:
+        return value
+    try:
+        return st.secrets.get(name, default)
+    except StreamlitSecretNotFoundError:
+        return default
+
+
 def connect_database():
-    backend = os.getenv("DATABASE_BACKEND", "sqlite").lower()
+    backend = get_setting("DATABASE_BACKEND", "sqlite").lower()
     if backend == "mysql":
         required_settings = ("MYSQL_HOST", "MYSQL_DATABASE", "MYSQL_USER")
         missing_settings = [
-            setting for setting in required_settings if not os.getenv(setting)
+            setting for setting in required_settings if not get_setting(setting)
         ]
         if missing_settings:
             missing = ", ".join(missing_settings)
             raise RuntimeError(
                 f"MySQL is selected but these settings are missing: {missing}. "
-                "Set them in your local .env file."
+                "Set them in your local .env file or the hosted app's secrets."
             )
         connection = pymysql.connect(
-            host=os.environ["MYSQL_HOST"],
-            port=int(os.getenv("MYSQL_PORT", "3306")),
-            user=os.environ["MYSQL_USER"],
-            password=os.getenv("MYSQL_PASSWORD", ""),
-            database=os.environ["MYSQL_DATABASE"],
+            host=get_setting("MYSQL_HOST"),
+            port=int(get_setting("MYSQL_PORT", "3306")),
+            user=get_setting("MYSQL_USER"),
+            password=get_setting("MYSQL_PASSWORD"),
+            database=get_setting("MYSQL_DATABASE"),
             charset="utf8mb4",
             cursorclass=DictCursor,
             autocommit=False,
@@ -434,20 +445,21 @@ def build_answer(query, employee, matches):
     context = "\n\n".join(
         f"Source: {match['source']}\nExcerpt: {match['text']}" for match in matches
     )
-    api_key = os.getenv("OPENAI_API_KEY")
+    api_key = get_setting("OPENAI_API_KEY")
     if not api_key:
         excerpts = "\n\n".join(
             f"**{match['source']}**\n> {match['text']}" for match in matches
         )
         return (
             "Here are the closest matching excerpts from the onboarding knowledge base. "
-            "Add `OPENAI_API_KEY` to `.env` to enable generated answers.\n\n"
+            "Add `OPENAI_API_KEY` to `.env` or the hosted app's secrets to enable "
+            "generated answers.\n\n"
             f"{excerpts}"
         )
 
     client = OpenAI(api_key=api_key)
     response = client.chat.completions.create(
-        model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+        model=get_setting("OPENAI_MODEL", "gpt-4o-mini"),
         messages=[
             {
                 "role": "system",
