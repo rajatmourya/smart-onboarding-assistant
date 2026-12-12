@@ -13,11 +13,11 @@ streamlit run app.py
 Open the local URL printed by Streamlit. The project dependencies are listed in
 `requirements.txt`.
 
-## Optional OpenAI answers
+## Optional Gemini answers
 
 Without an API key, the assistant returns matching document excerpts and source
-names. To enable generated answers, copy `.env.example` to `.env` and set your
-own `OPENAI_API_KEY`. The key stays in `.env`, which is ignored by Git.
+names. To enable generated answers, copy `.env.example` to `.env` and set
+`GEMINI_API_KEY`. The key stays in `.env`, which is ignored by Git.
 
 ## Use MySQL
 
@@ -42,8 +42,8 @@ startup. Keep database credentials in `.env`, never in source code.
    MYSQL_DATABASE = "your-database"
    MYSQL_USER = "your-app-user"
    MYSQL_PASSWORD = "your-password"
-   OPENAI_API_KEY = "your-api-key"
-   OPENAI_MODEL = "gpt-4o-mini"
+   GEMINI_API_KEY = "your-api-key"
+   GEMINI_MODEL = "gemini-4-hydrogen"
    ```
 
 3. Save the secrets and redeploy. The app creates its MySQL tables on startup.
