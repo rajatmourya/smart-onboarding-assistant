@@ -575,14 +575,18 @@ def render_styles():
         """
         <style>
         .stApp {
-            background: #f2f5ff;
+            background:
+                radial-gradient(60rem 38rem at 96% -8%, rgba(110, 142, 255, 0.13), transparent 70%),
+                linear-gradient(145deg, #f7f9ff 0%, #f1f5fc 54%, #f7f8ff 100%);
             color: #172447;
             font-family: "Segoe UI", Inter, Arial, sans-serif;
         }
         .block-container {
-            max-width: 1480px;
-            padding-top: 1.5rem;
-            padding-bottom: 2rem;
+            max-width: 1540px;
+            padding-top: 1.75rem;
+            padding-bottom: 2.5rem;
+            container-name: app-content;
+            container-type: inline-size;
         }
         [data-testid="stHeader"] {
             background: transparent;
@@ -591,10 +595,10 @@ def render_styles():
             display: none;
         }
         [data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #172448 0%, #1b2b59 100%);
+            background: linear-gradient(165deg, #101b38 0%, #172852 55%, #1d3265 100%);
         }
         div[data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #172448 0%, #1b2b59 100%) !important;
+            background: linear-gradient(165deg, #101b38 0%, #172852 55%, #1d3265 100%) !important;
         }
         [data-testid="stSidebar"] > div:first-child {
             padding: 1.15rem 0.9rem;
@@ -639,73 +643,311 @@ def render_styles():
         }
         [data-testid="stVerticalBlockBorderWrapper"] {
             background: rgba(255, 255, 255, 0.94);
-            border-color: #dce4f4 !important;
-            border-radius: 17px;
-            box-shadow: 0 4px 16px rgba(27, 47, 91, 0.045);
+            border-color: #e2e8f4 !important;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(28, 48, 88, 0.055);
+            transition: box-shadow 180ms ease, transform 180ms ease;
         }
         [data-testid="stVerticalBlockBorderWrapper"] > div {
-            border-color: #dce4f4 !important;
-            border-radius: 17px !important;
+            border-color: #e2e8f4 !important;
+            border-radius: 20px !important;
+        }
+        [data-testid="stVerticalBlockBorderWrapper"]:hover {
+            box-shadow: 0 14px 36px rgba(28, 48, 88, 0.085);
         }
         h1, h2, h3 {
             color: #152244;
             letter-spacing: -0.035em;
+        }
+        h1 {
+            font-weight: 780;
+        }
+        [data-testid="stCaptionContainer"] {
+            color: #71809c;
         }
         [data-testid="stMetricValue"] {
             color: #142244;
             font-weight: 750;
         }
         [data-testid="stProgressBar"] > div > div {
-            background-color: #1465ef;
+            background: linear-gradient(90deg, #2563eb, #7c5cff);
+            border-radius: 99px;
         }
         input[type="checkbox"] {
             accent-color: #1768f2;
         }
+        div[data-baseweb="input"] input,
+        div[data-baseweb="textarea"] textarea,
+        div[data-baseweb="select"] > div {
+            border-radius: 12px !important;
+        }
+        div[data-baseweb="input"] input:focus,
+        div[data-baseweb="textarea"] textarea:focus {
+            border-color: #688af5 !important;
+            box-shadow: 0 0 0 3px rgba(78, 111, 239, 0.13) !important;
+        }
+        [data-testid="stAlert"] {
+            border-radius: 14px;
+        }
+        [data-testid="stDataFrame"] {
+            border: 1px solid #e4eaf4;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.72rem;
+            padding: 0.4rem 0 1.1rem;
+        }
+        .brand-mark {
+            display: grid;
+            width: 44px;
+            height: 44px;
+            flex: 0 0 44px;
+            place-items: center;
+            border: 1px solid rgba(115, 177, 255, 0.35);
+            border-radius: 15px;
+            background: linear-gradient(145deg, #244f9d, #1768f2);
+            box-shadow: 0 7px 18px rgba(4, 13, 37, 0.32);
+        }
+        .brand-mark svg {
+            width: 32px;
+            height: 32px;
+        }
+        .brand-name {
+            font-size: 1rem;
+            font-weight: 760;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+        }
+        .brand-caption {
+            margin-top: 0.24rem;
+            color: #a9bbdf;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+        }
+        .welcome-panel {
+            position: relative;
+            display: flex;
+            min-height: 154px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            overflow: hidden;
+            margin-bottom: 0.35rem;
+            padding: 1.55rem 1.8rem;
+            border: 1px solid #e1e8f6;
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 88% 20%, rgba(113, 141, 255, 0.15), transparent 31%),
+                linear-gradient(120deg, #fff 0%, #f9faff 63%, #eef2ff 100%);
+            box-shadow: 0 14px 36px rgba(32, 54, 100, 0.075);
+        }
+        .welcome-copy, .welcome-meta {
+            position: relative;
+            z-index: 1;
+        }
+        .welcome-copy {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+        .welcome-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+            color: #4264ca;
+            font-size: 0.69rem;
+            font-weight: 800;
+            letter-spacing: 0.13em;
+        }
+        .welcome-eyebrow:before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #35bd8a;
+            box-shadow: 0 0 0 4px rgba(53, 189, 138, 0.13);
+            content: "";
+        }
         .welcome-title {
             color: #142244;
-            font-size: clamp(1.8rem, 3vw, 2.45rem);
+            font-size: clamp(1.9rem, 3.2vw, 2.65rem);
             font-weight: 760;
             letter-spacing: -0.045em;
             line-height: 1.15;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.38rem;
         }
         .welcome-subtitle {
             color: #596887;
             font-size: 1.02rem;
+            line-height: 1.5;
+        }
+        .welcome-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex: 0 0 auto;
+            margin-right: 126px;
+        }
+        .hero-visual {
+            position: absolute;
+            top: 50%;
+            right: 1rem;
+            display: grid;
+            width: 168px;
+            height: 138px;
+            place-items: center;
+            perspective: 700px;
+            transform: translateY(-50%);
+        }
+        .hero-orb {
+            position: relative;
+            width: 124px;
+            height: 124px;
+            transform-style: preserve-3d;
+            animation: orb-float 5.5s ease-in-out infinite;
+            transition: transform 280ms ease;
+        }
+        .orb-core {
+            position: absolute;
+            inset: 27px;
+            display: grid;
+            place-items: center;
+            transform: translateZ(16px);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 29% 24%, #fff 0 3%, #c5f0ff 6%, transparent 20%),
+                radial-gradient(circle at 35% 30%, #77d8ff 0%, #6879f4 43%, #5144c4 70%, #24205e 100%);
+            box-shadow:
+                inset -12px -14px 24px rgba(22, 23, 88, 0.48),
+                inset 6px 6px 16px rgba(255, 255, 255, 0.52),
+                0 13px 28px rgba(64, 79, 190, 0.25);
+            color: #fff;
+            font-size: 1.5rem;
+            text-shadow: 0 2px 8px rgba(21, 33, 99, 0.5);
+            transition: transform 260ms ease, filter 260ms ease;
+        }
+        .orb-ring {
+            position: absolute;
+            inset: 15px 0;
+            border: 1.5px solid rgba(66, 104, 221, 0.53);
+            border-radius: 50%;
+            box-shadow: 0 0 14px rgba(91, 123, 241, 0.13);
+            transform-style: preserve-3d;
+        }
+        .orb-ring-one {
+            animation: orb-ring-one 8s linear infinite;
+        }
+        .orb-ring-two {
+            inset: 2px 22px;
+            border-color: rgba(160, 105, 235, 0.52);
+            animation: orb-ring-two 11s linear infinite;
+        }
+        .orb-spark {
+            position: absolute;
+            z-index: 2;
+            width: 10px;
+            height: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+            background: #64b7ff;
+            box-shadow: 0 0 13px rgba(63, 130, 255, 0.7);
+            animation: spark-pulse 2.4s ease-in-out infinite;
+        }
+        .orb-spark-one {
+            top: 8px;
+            right: 24px;
+        }
+        .orb-spark-two {
+            bottom: 17px;
+            left: 10px;
+            width: 7px;
+            height: 7px;
+            background: #ffc96a;
+            animation-delay: -1.1s;
+        }
+        .hero-visual:hover .hero-orb {
+            animation-play-state: paused;
+            transform: rotateX(-7deg) rotateY(10deg) scale(1.04);
+        }
+        .hero-visual:hover .orb-core,
+        .hero-visual:active .orb-core {
+            transform: translateZ(27px) scale(1.08);
+            filter: brightness(1.08);
+        }
+        @keyframes orb-float {
+            0%, 100% { transform: translateY(0) rotateX(-4deg); }
+            50% { transform: translateY(-7px) rotateX(5deg); }
+        }
+        @keyframes orb-ring-one {
+            from { transform: rotateX(68deg) rotateY(-18deg) rotateZ(0); }
+            to { transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg); }
+        }
+        @keyframes orb-ring-two {
+            from { transform: rotateX(68deg) rotateY(58deg) rotateZ(0); }
+            to { transform: rotateX(68deg) rotateY(58deg) rotateZ(-360deg); }
+        }
+        @keyframes spark-pulse {
+            0%, 100% { opacity: 0.7; transform: scale(0.82); }
+            50% { opacity: 1; transform: scale(1.14); }
         }
         .role-pill {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
             border-radius: 99px;
-            background: #e4edff;
-            color: #1459d4;
+            border: 1px solid #d5e1ff;
+            background: rgba(255, 255, 255, 0.84);
+            color: #2456c4;
             font-size: 0.9rem;
             font-weight: 700;
-            padding: 0.55rem 0.95rem;
+            padding: 0.62rem 1rem;
             white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(43, 74, 145, 0.06);
         }
         .avatar {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 42px;
-            height: 42px;
-            border: 2px solid #dfe8fb;
+            width: 48px;
+            height: 48px;
+            border: 3px solid #fff;
             border-radius: 50%;
-            background: #fff;
-            font-size: 1.3rem;
+            background: linear-gradient(145deg, #e1e9ff, #f7e6ff);
+            box-shadow: 0 4px 14px rgba(43, 74, 145, 0.12);
+            font-size: 1.45rem;
         }
         .metric-card {
+            position: relative;
             display: flex;
             align-items: center;
             gap: 0.85rem;
-            min-height: 94px;
-            padding: 1rem;
-            border: 1px solid #dce4f4;
-            border-radius: 17px;
-            background: #fff;
-            box-shadow: 0 4px 16px rgba(27, 47, 91, 0.045);
+            min-height: 104px;
+            overflow: hidden;
+            padding: 1rem 1.05rem;
+            border: 1px solid #e4eaf5;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #fff, #fbfcff);
+            box-shadow: 0 8px 22px rgba(27, 47, 91, 0.055);
+            transition: box-shadow 180ms ease, transform 180ms ease;
+        }
+        .metric-card:after {
+            position: absolute;
+            top: -34px;
+            right: -34px;
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: rgba(108, 139, 255, 0.06);
+            content: "";
+            pointer-events: none;
+        }
+        .metric-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(27, 47, 91, 0.1);
         }
         .metric-icon {
             display: flex;
@@ -713,7 +955,8 @@ def render_styles():
             justify-content: center;
             flex: 0 0 48px;
             height: 48px;
-            border-radius: 15px;
+            border: 1px solid rgba(32, 62, 120, 0.06);
+            border-radius: 16px;
             font-size: 1.45rem;
         }
         .metric-label {
@@ -734,10 +977,10 @@ def render_styles():
         }
         .section-heading {
             color: #142244;
-            font-size: 1.13rem;
+            font-size: 1.08rem;
             font-weight: 720;
             letter-spacing: -0.025em;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.72rem;
         }
         .task-meta {
             color: #71809c;
@@ -882,10 +1125,13 @@ def render_styles():
         .side-welcome {
             margin-top: 1.2rem;
             padding: 1rem 0.8rem;
-            border: 1px solid #344d8e;
-            border-radius: 17px;
-            background: linear-gradient(145deg, #283c7d, #26366c);
+            border: 1px solid rgba(127, 163, 239, 0.24);
+            border-radius: 18px;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(73, 132, 255, 0.28), transparent 46%),
+                linear-gradient(145deg, #213a75, #1d2c58);
             text-align: center;
+            box-shadow: 0 10px 24px rgba(5, 14, 37, 0.16);
         }
         .side-welcome .rocket {
             font-size: 2rem;
@@ -895,29 +1141,162 @@ def render_styles():
             margin: 0.4rem 0;
         }
         div.stButton > button, div.stFormSubmitButton > button {
-            border-radius: 10px;
-            border-color: #1768f2;
-            background: #1768f2;
+            min-height: 2.55rem;
+            border: 1px solid #2c63e8;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #3478f6, #2458dc);
             color: white;
             font-weight: 650;
+            box-shadow: 0 5px 13px rgba(36, 88, 220, 0.17);
+            transition: box-shadow 160ms ease, transform 160ms ease, filter 160ms ease;
+        }
+        div.stButton > button:hover, div.stFormSubmitButton > button:hover {
+            transform: translateY(-1px);
+            border-color: #1d4fc7;
+            box-shadow: 0 8px 18px rgba(36, 88, 220, 0.23);
+            filter: saturate(1.08);
         }
         div.stButton > button[data-testid="stBaseButton-tertiary"] {
             border: 0;
             background: transparent;
             color: #1768f2;
+            box-shadow: none;
         }
-        @media (max-width: 800px) {
-            .block-container { padding: 1rem 1rem 2rem; }
-            .metric-card { min-height: 80px; padding: 0.7rem; }
-            .metric-icon { flex-basis: 40px; height: 40px; }
-            .roadmap-illustration { display: none; }
+        div.stButton > button[data-testid="stBaseButton-secondary"] {
+            border: 1px solid #dce5f6;
+            background: #f6f8ff;
+            color: #2b3c61;
+            box-shadow: none;
+        }
+        div.stButton > button:focus-visible,
+        div.stFormSubmitButton > button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid rgba(69, 111, 240, 0.5);
+            outline-offset: 3px;
         }
         @media (max-width: 900px) {
+            .block-container { padding: 1.25rem 1.15rem 2rem; }
+            .welcome-panel { padding: 1.35rem; }
             .metric-card { gap: 0.5rem; padding: 0.65rem; }
             .metric-icon { flex-basis: 38px; height: 38px; }
             .metric-label { font-size: 0.76rem; }
             .metric-value { font-size: 1.35rem; }
             .metric-note { display: none; }
+        }
+        @media (max-width: 640px) {
+            .welcome-panel {
+                min-height: 0;
+                align-items: flex-start;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 0.65rem 1rem;
+                padding: 1.2rem;
+            }
+            .welcome-copy {
+                flex: 1 1 100%;
+                max-width: calc(100% - 78px);
+            }
+            .welcome-title { font-size: clamp(1.45rem, 6vw, 1.9rem); }
+            .welcome-subtitle { font-size: 0.9rem; }
+            .role-pill { font-size: 0.78rem; }
+            .avatar { width: 42px; height: 42px; }
+            .welcome-meta {
+                flex: 0 0 auto;
+                margin-top: 0.2rem;
+                margin-right: 0;
+            }
+            .hero-visual {
+                top: 0;
+                right: 0;
+                width: 128px;
+                height: 106px;
+                transform: scale(0.72);
+                transform-origin: top right;
+                opacity: 0.78;
+            }
+            .metric-card { min-height: 78px; padding: 0.65rem; }
+            .metric-icon { flex-basis: 34px; height: 34px; font-size: 1.15rem; }
+            .roadmap-illustration { display: none; }
+            .request-row { flex-wrap: wrap; }
+        }
+        @container app-content (max-width: 720px) {
+            .welcome-panel {
+                min-height: 0;
+                align-items: flex-start;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 0.65rem 1rem;
+                padding: 1.2rem;
+            }
+            .welcome-copy {
+                flex: 1 1 100%;
+                max-width: calc(100% - 78px);
+            }
+            .welcome-title { font-size: clamp(1.45rem, 6vw, 1.9rem); }
+            .welcome-subtitle { font-size: 0.9rem; }
+            .welcome-meta {
+                flex: 0 0 auto;
+                margin-top: 0.2rem;
+                margin-right: 0;
+            }
+            .hero-visual {
+                top: 0;
+                right: 0;
+                width: 128px;
+                height: 106px;
+                transform: scale(0.72);
+                transform-origin: top right;
+                opacity: 0.78;
+            }
+            .metric-note { display: none; }
+            .roadmap-illustration { display: none; }
+            [data-testid="stHorizontalBlock"]:has(.metric-card) {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.75rem !important;
+            }
+            [data-testid="stHorizontalBlock"]:has(.metric-card) > [data-testid="stColumn"],
+            [data-testid="stHorizontalBlock"]:has(.roadmap-layout) > [data-testid="stColumn"],
+            [data-testid="stHorizontalBlock"]:has(.request-row) > [data-testid="stColumn"] {
+                width: 100% !important;
+                min-width: 0 !important;
+                flex: none !important;
+            }
+            [data-testid="stHorizontalBlock"]:has(.roadmap-layout),
+            [data-testid="stHorizontalBlock"]:has(.request-row) {
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 0.9rem !important;
+            }
+        }
+        @container app-content (max-width: 380px) {
+            .welcome-panel { padding: 0.95rem; }
+            .welcome-copy { max-width: calc(100% - 52px); }
+            .welcome-title { font-size: 1.45rem; }
+            .welcome-subtitle { font-size: 0.84rem; }
+            .hero-visual {
+                right: -5px;
+                transform: scale(0.58);
+                opacity: 0.65;
+            }
+            [data-testid="stHorizontalBlock"]:has(.metric-card) {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+        }
+        @media (hover: none) {
+            .metric-card:hover,
+            [data-testid="stVerticalBlockBorderWrapper"]:hover {
+                transform: none;
+                box-shadow: 0 8px 22px rgba(27, 47, 91, 0.055);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
         </style>
         """,
@@ -1124,22 +1503,31 @@ def render_dashboard(employee):
     progress = round(100 * completed / total)
     days_since_start = employee["days_since_joining"]
 
-    heading, badge = st.columns([5, 2])
-    with heading:
-        st.markdown(
-            f"<div class='welcome-title'>Hello, {escape(employee['name'])} 👋</div>"
-            "<div class='welcome-subtitle'>Welcome to Acme Corporation! "
-            "Let's get you set up for success.</div>",
-            unsafe_allow_html=True,
-        )
-    with badge:
-        st.markdown(
-            f"<div style='display:flex;justify-content:flex-end;align-items:center;"
-            f"gap:0.65rem;margin-top:0.35rem'>"
-            f"<span class='role-pill'>⌘ &nbsp;{escape(employee['role'])}</span>"
-            "<span class='avatar'>👩🏻</span></div>",
-            unsafe_allow_html=True,
-        )
+    st.markdown(
+        f"""
+        <section class="welcome-panel">
+            <div class="welcome-copy">
+                <div class="welcome-eyebrow">YOUR ONBOARDING WORKSPACE</div>
+                <div class="welcome-title">Hello, {escape(employee['name'])} 👋</div>
+                <div class="welcome-subtitle">Welcome to Acme Corporation! Let's get you set up for success.</div>
+            </div>
+            <div class="welcome-meta">
+                <span class="role-pill">⌘ &nbsp;{escape(employee['role'])}</span>
+                <span class="avatar">👩🏻</span>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-orb">
+                    <div class="orb-core">✦</div>
+                    <div class="orb-ring orb-ring-one"></div>
+                    <div class="orb-ring orb-ring-two"></div>
+                    <div class="orb-spark orb-spark-one"></div>
+                    <div class="orb-spark orb-spark-two"></div>
+                </div>
+            </div>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
 
     st.write("")
     metric_columns = st.columns(4)
@@ -1374,14 +1762,14 @@ def main():
 
     with st.sidebar:
         st.markdown(
-            "<div style='display:flex;align-items:center;gap:0.65rem;"
-            "font-size:1.04rem;font-weight:750;line-height:1.3;padding:0.4rem 0 1rem'>"
-            "<svg width='40' height='40' viewBox='0 0 40 40' aria-hidden='true'>"
+            "<div class='sidebar-brand'>"
+            "<div class='brand-mark'><svg viewBox='0 0 40 40' aria-hidden='true'>"
             "<ellipse cx='20' cy='20' rx='17' ry='7' fill='none' stroke='#27b7ff' stroke-width='2.5'/>"
             "<ellipse cx='20' cy='20' rx='17' ry='7' fill='none' stroke='#27b7ff' stroke-width='2.5' transform='rotate(60 20 20)'/>"
             "<ellipse cx='20' cy='20' rx='17' ry='7' fill='none' stroke='#27b7ff' stroke-width='2.5' transform='rotate(120 20 20)'/>"
-            "<circle cx='20' cy='20' r='3' fill='#27b7ff'/></svg>"
-            "<span>Smart Employee<br>Assistant</span></div>",
+            "<circle cx='20' cy='20' r='3' fill='#27b7ff'/></svg></div>"
+            "<div><div class='brand-name'>Smart Employee<br>Assistant</div>"
+            "<div class='brand-caption'>PEOPLE EXPERIENCE</div></div></div>",
             unsafe_allow_html=True,
         )
         st.markdown("<div style='font-size:0.8rem;color:#bac7e7'>DEMO PROFILE</div>", unsafe_allow_html=True)
@@ -1461,8 +1849,9 @@ def main():
     elif selection == "⚙️  Settings":
         st.header("Settings")
         st.info(
-            "This is a local demo. Add your OpenAI API key to `.env` to enable "
-            "generated answers. Document and request data stays in the local `data` folder."
+            "This is a demo. Add `GEMINI_API_KEY` to your local `.env` or Streamlit "
+            "secrets to enable generated answers. Data uses the configured database; "
+            "uploaded documents are stored locally for this demo."
         )
     else:
         st.header("Demo session")
