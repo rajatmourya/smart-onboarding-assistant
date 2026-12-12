@@ -1,0 +1,7 @@
+streamlit
+openai
+pypdf
+chromadb
+python-dotenv
+pandas
+pymysql
